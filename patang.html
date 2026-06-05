@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="game-container" style="text-align: center; max-width: 900px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h2 class="neon-title" style="margin:0; color: var(--neon-cyan); font-family: 'Courier New', monospace;">🪁 PATANG BATTLE: LAHORE ROOFTOPS</h2>
+        <a href="{{ url_for('games_hub') }}" class="btn-retro" style="font-size: 0.9rem; padding: 5px 15px; text-decoration: none;">← Arcade Hub</a>
+    </div>
+
+    <div style="border: 4px solid var(--neon-pink); border-radius: 8px; overflow: hidden; display: inline-block; box-shadow: 0 0 25px rgba(255, 0, 127, 0.4);">
+        <canvas id="patangCanvas" width="800" height="480" style="background: #060a17; display: block;"></canvas>
+    </div>
+
+    <div style="margin-top: 15px; background: rgba(15, 8, 28, 0.85); border: 1px solid #22123b; padding: 12px; border-radius: 6px; color: #bbb; font-family: 'Courier New', monospace; font-size: 0.85rem; text-align: left; line-height: 1.5;">
+        <strong style="color: var(--neon-cyan);">Maneuvering:</strong> Use your <strong style="color: #fff; background: #426; padding: 2px 5px; border-radius: 3px;">ARROW KEYS</strong> to glide your kite left, right, up, and down across the sky. <br>
+        <strong style="color: var(--neon-pink);">Tension Battle (The Cut):</strong> Cross paths with an enemy string to initiate a link-tangle battle. Once lines intersect, rapidly smash the <strong style="color: #fff; background: #426; padding: 2px 5px; border-radius: 3px;">SPACEBAR</strong> to trigger **KHEENCH** (Pull) attacks! If you fill your power gauge before the opponent, you will snap their line and win the round! Watch out for shifting winds!
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/patang.js') }}"></script>
+{% endblock %}

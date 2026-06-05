@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="arcade-panel">
+    <h2 class="neon-title">Enter the Arcade</h2>
+    <p style="color: var(--neon-cyan); margin-bottom: 30px;">Input your name to load your tokens and character.</p>
+    
+    <form method="POST" action="/">
+        <input type="text" name="player_name" placeholder="YOUR HERO NAME..." class="input-retro" required autocomplete="off"><br>
+        <button type="submit" class="btn-retro">Insert Coin & Start</button>
+    </form>
+</div>
+{% endblock %}

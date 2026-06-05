@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chacha Game Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Chacha Game Shop</h1>
+            <span>Purane Zamane Ki Yaadein, Naye Zamane Ki Gaming</span>
+        </div>
+        <nav>
+            {% if session.get('player_name') %}
+                <a href="{{ url_for('games_hub') }}">Arcade Hub</a>
+                <a href="{{ url_for('shop') }}">Bazaar Shop</a>
+                <a href="{{ url_for('leaderboard') }}">Leaderboard</a>
+                <a href="{{ url_for('logout') }}" style="color: grey;">Exit ({{ session['player_name'] }})</a>
+            {% else %}
+                <a href="{{ url_for('index') }}">Login</a>
+                <a href="{{ url_for('leaderboard') }}">Leaderboard</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <div class="container">
+        {% block content %}
+        
+        {% endblock %}
+    </div>
+
+</body>
+</html>

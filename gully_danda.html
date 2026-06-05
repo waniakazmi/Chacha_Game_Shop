@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="arcade-panel">
+    <h2 style="color: #fff; margin: 0;">🏏 GULLY DANDA TIMING SIMULATOR</h2>
+    <p>Click or press <strong>SPACEBAR</strong> when the moving timing slider bar hits the green zone!</p>
+    
+    <canvas id="gullyCanvas" width="800" height="400"></canvas>
+    
+    <div style="margin-top: 15px;">
+        <a href="{{ url_for('games_hub') }}" class="btn-retro" style="text-decoration:none;">Back to Hub</a>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/gully_danda.js') }}"></script>
+{% endblock %}

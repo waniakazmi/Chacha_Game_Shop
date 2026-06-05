@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="game-container" style="text-align: center; max-width: 900px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h2 class="neon-title" style="margin:0; color: var(--neon-cyan); font-family: 'Courier New', monospace;">💥 PITTO: SEVEN STONES ARENA</h2>
+        <a href="{{ url_for('games_hub') }}" class="btn-retro" style="font-size: 0.9rem; padding: 5px 15px; text-decoration: none;">← Arcade Hub</a>
+    </div>
+
+    <div style="border: 4px solid var(--neon-cyan); border-radius: 8px; overflow: hidden; display: inline-block; box-shadow: 0 0 25px rgba(0, 243, 255, 0.4);">
+        <canvas id="pittoCanvas" width="800" height="480" style="background: #090314; display: block;"></canvas>
+    </div>
+
+    <div style="margin-top: 15px; background: rgba(15, 8, 28, 0.85); border: 1px solid #22123b; padding: 12px; border-radius: 6px; color: #bbb; font-family: 'Courier New', monospace; font-size: 0.85rem; text-align: left; line-height: 1.5;">
+        <strong style="color: var(--neon-pink);">PHASE 1 (THE BREAK):</strong> Move your mouse cursor up and down to adjust your launch path guide line. Click your **LEFT MOUSE BUTTON** to fire the ball with max speed directly into the stone stack!<br>
+        <strong style="color: var(--neon-green);">PHASE 2 (THE REBUILD):</strong> Use your **ARROW KEYS** to run over loose stones to collect them. Once collected, stand directly over the glowing cyan central base circle to pile them back up. Watch out! Dodge the red AI defenders patrolling the field who will retrieve the ball and try to strike your jersey!
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/pitto.js') }}"></script>
+{% endblock %}

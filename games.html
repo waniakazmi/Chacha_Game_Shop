@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2 style="color:#fff; text-shadow:0 0 10px var(--neon-cyan); margin:0;">SELECT MINI-GAME</h2>
+    <div style="border: 2px dashed var(--neon-green); padding: 10px 20px; color: var(--neon-green); font-weight:bold;">
+        🪙 WALLET Balance: <span id="balance-display">{{ coins }}</span> Coins
+    </div>
+</div>
+
+<div class="game-grid">
+    <div class="card">
+        <h3 style="color: var(--neon-cyan); margin-top: 0; font-family: 'Courier New', monospace;">🏏 1. Gully Danda</h3>
+        <p style="color: #aaa; font-size: 0.9rem; line-height: 1.4; min-height: 80px; font-family: 'Courier New', monospace; margin-bottom: 20px;">A precision click-based timing game. Hit the danda right on time to send it flying through the street!</p>
+        <a href="{{ url_for('gully_danda') }}" class="btn-retro" style="border: 2px solid var(--neon-pink); color: var(--neon-pink); background: transparent; padding: 6px 15px; font-family: 'Courier New', monospace; font-size: 0.85rem; font-weight: bold; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-block;">PLAY NOW</a>
+    </div>
+
+    <div class="card">
+        <h3 style="color: var(--neon-cyan); margin-top: 0; font-family: 'Courier New', monospace;">🥭 2. Aam Chor Mission</h3>
+        <p style="color: #aaa; font-size: 0.9rem; line-height: 1.4; min-height: 80px; font-family: 'Courier New', monospace; margin-bottom: 20px;">Stealth-evade tactical simulation. Steal delicious mangoes from the neighbor's tree without getting caught!</p>
+        <a href="{{ url_for('aam_chor') }}" class="btn-retro" style="border: 2px solid var(--neon-pink); color: var(--neon-pink); background: transparent; padding: 6px 15px; font-family: 'Courier New', monospace; font-size: 0.85rem; font-weight: bold; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-block;">PLAY NOW</a>
+    </div>
+
+    <div class="card">
+        <h3>🪁 3. Patang Battle</h3>
+         <h3 style="color: var(--neon-cyan); margin-top: 0; font-family: 'Courier New', monospace;"></h3>
+        <p style="color: #aaa; font-size: 0.9rem; line-height: 1.4; min-height: 80px; font-family: 'Courier New', monospace; margin-bottom: 20px;">
+            Rooftop high-flying duels! Command your kite through shifting winds, loop your string over rival targets, and scream "BO KATA!" as you slice their lines!
+        </p>
+        <a href="{{ url_for('patang_game') }}" class="btn-retro" style="border: 2px solid var(--neon-pink); color: var(--neon-pink); background: transparent; padding: 6px 15px; font-family: 'Courier New', monospace; font-size: 0.85rem; font-weight: bold; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-block;">
+            PLAY NOW
+        </a>
+    </div> 
+
+    <div class="card">
+        <h3 style="color: var(--neon-cyan); margin-top: 0; font-family: 'Courier New', monospace;">
+            💥 4. Pitto (Seven Stones)
+        </h3>
+        <p style="color: #aaa; font-size: 0.9rem; line-height: 1.4; min-height: 80px; font-family: 'Courier New', monospace; margin-bottom: 20px;">
+            High-energy street sports! Take careful aim to shatter the balanced stack of seven stones, scramble to rebuild it, and dodge the rival team's tactical ball strikes!
+        </p>
+        <a href="{{ url_for('pitto_game') }}" class="btn-retro" style="border: 2px solid var(--neon-pink); color: var(--neon-pink); background: transparent; padding: 6px 15px; font-family: 'Courier New', monospace; font-size: 0.85rem; font-weight: bold; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-block;">
+            PLAY NOW
+        </a>
+    </div>
+
+    <div class="card">
+        <h3 style="color: var(--neon-cyan); margin-top: 0; font-family: 'Courier New', monospace;">
+            🙈 5. Chupan Chupai
+        </h3>
+        <p style="color: #aaa; font-size: 0.9rem; line-height: 1.4; min-height: 80px; font-family: 'Courier New', monospace; margin-bottom: 20px;">
+            Street Stealth Arcade! Let the squad scatter across the neighborhood blocks, track down the rustling hiding spots, and shout "DIPPA!" before the countdown clock hits zero!
+        </p>
+        <a href="{{ url_for('chupan_chupai') }}" class="btn-retro" style="border: 2px solid var(--neon-pink); color: var(--neon-pink); background: transparent; padding: 6px 15px; font-family: 'Courier New', monospace; font-size: 0.85rem; font-weight: bold; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-block;">
+            PLAY NOW
+        </a>
+    </div>
+</div>
+{% endblock %}

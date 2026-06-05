@@ -1,0 +1,187 @@
+:root {
+    --bg-dark: #0d0814;
+    --panel-dark: #191124;
+    --neon-pink: #ff007f;
+    --neon-cyan: #00f3ff;
+    --neon-green: #39ff14;
+    --text-light: #f5f0fa;
+    --font-retro: 'Courier New', Courier, monospace;
+}
+
+body {
+    background: radial-gradient(circle, var(--panel-dark) 0%, var(--bg-dark) 100%);
+    color: var(--text-light);
+    font-family: var(--font-retro);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: rgba(13, 8, 20, 0.9);
+    border-bottom: 3px solid var(--neon-pink);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 15px var(--neon-pink);
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 0 8px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+}
+
+.logo span {
+    color: var(--neon-green);
+    font-size: 0.9rem;
+    display: block;
+}
+
+nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* UI Panel Components */
+.arcade-panel {
+    background: var(--panel-dark);
+    border: 3px solid var(--neon-cyan);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+}
+
+h2.neon-title {
+    color: #fff;
+    text-shadow: 0 0 10px var(--neon-pink);
+    text-transform: uppercase;
+    font-size: 2.2rem;
+    margin-top: 0;
+}
+
+.input-retro {
+    background: #000;
+    border: 2px solid var(--neon-cyan);
+    padding: 12px 20px;
+    color: var(--neon-green);
+    font-family: var(--font-retro);
+    font-size: 1.2rem;
+    border-radius: 4px;
+    outline: none;
+    width: 80%;
+    max-width: 400px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.btn-retro {
+    background: transparent;
+    border: 2px solid var(--neon-pink);
+    color: var(--neon-pink);
+    padding: 12px 30px;
+    font-family: var(--font-retro);
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+    transition: 0.3s ease;
+}
+
+.btn-retro:hover {
+    background: var(--neon-pink);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-pink);
+}
+
+/* Grid Views */
+.game-grid, .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.card {
+    background: var(--panel-dark);
+    border: 2px solid #3d2954;
+    border-radius: 6px;
+    padding: 20px;
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+    
+    /* ✍️ ONLY ADDITION MADE HERE: Forced the remaining cards to inherit the clean sans-serif text family of cards 1 & 2 */
+    font-family: Arial, Helvetica, sans-serif !important;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--neon-cyan);
+}
+
+/* Leaderboard Tables */
+.retro-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 1.1rem;
+}
+
+.retro-table th, .retro-table td {
+    padding: 15px;
+    border-bottom: 1px solid #3d2954;
+    text-align: left;
+}
+
+.retro-table th {
+    color: var(--neon-pink);
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--neon-pink);
+}
+
+.retro-table tr:hover {
+    background: rgba(255, 0, 127, 0.05);
+}
+
+/* Game Canvas Space */
+canvas {
+    background: #110b1a;
+    border: 4px solid var(--neon-pink);
+    box-shadow: 0 0 25px rgba(255, 0, 127, 0.4);
+    display: block;
+    margin: 20px auto;
+    border-radius: 4px;
+}

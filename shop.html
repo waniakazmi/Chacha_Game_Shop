@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2 class="neon-title" style="margin:0;">CHACHA BAZAAR SHOP</h2>
+    <div style="border: 2px dashed var(--neon-green); padding: 10px 20px; color: var(--neon-green); font-weight:bold;">
+        🪙 Wallet: <span id="shop-balance">{{ coins }}</span> Coins
+    </div>
+</div>
+
+<!-- TWO COLUMN LAYOUT: Live Avatar Mirror on Left, Shop Grid on Right -->
+<div style="display: flex; gap: 30px; align-items: flex-start;">
+    
+    <!-- 🪞 THE LIVE AVATAR PREVIEW MIRROR -->
+    <div style="background: rgba(20, 10, 35, 0.8); border: 3px solid var(--neon-cyan); padding: 20px; border-radius: 8px; text-align: center; min-width: 220px; box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);">
+        <h3 style="color: var(--neon-cyan); margin-top: 0; font-size: 1.1rem; letter-spacing: 1px;">YOUR AVATAR</h3>
+        <div style="background: #110722; border: 2px solid #221830; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
+            <canvas id="avatarMirrorCanvas" width="160" height="200" style="background: transparent;"></canvas>
+        </div>
+        <p style="font-size: 0.8rem; color: #aaa; margin: 0;">Equip items below to change your look!</p>
+    </div>
+
+    <!-- 🛍️ THE MERCHANDISE GRID -->
+    <div class="shop-grid" style="flex-grow: 1;">
+        {% for item in items %}
+        <div class="card" id="item-card-{{ item.item_id }}">
+            <h3 style="color:var(--neon-pink);">{{ item.item_name }}</h3>
+            <p style="text-transform: uppercase; font-size:0.8rem; color: #aaa;">Category: {{ item.category }}</p>
+            <div style="font-weight: bold; margin: 15px 0; color: var(--neon-green);">
+                Cost: {{ item.price }} Coins
+            </div>
+            
+            <div id="action-zone-{{ item.item_id }}">
+                {% if item.item_id in owned_items %}
+                    {% if item.item_id in equipped_items %}
+                        <button onclick="toggleEquip('{{ item.item_id }}')" class="btn-retro" style="border-color:var(--neon-green); color:var(--neon-green); width:100%;">Active (Equipped)</button>
+                    {% else %}
+                        <button onclick="toggleEquip('{{ item.item_id }}')" class="btn-retro" style="border-color:var(--neon-cyan); color:var(--neon-cyan); width:100%;">Equip Item</button>
+                    {% endif %}
+                {% else %}
+                    <button onclick="purchaseItem('{{ item.item_id }}')" class="btn-retro" style="width:100%;">Buy Upgrade</button>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- 🎨 LIVE AVATAR DRAWING ENGINE -->
+<script>
+let activeGear = { hat: null, shirt: null, accessory: null };
+
+// Fetch avatar gear from database and paint it on the screen
+function loadAvatarPreview() {
+    const canvas = document.getElementById("avatarMirrorCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+
+    fetch('/get_avatar')
+        .then(res => res.json())
+        .then(data => {
+            activeGear = data;
+            drawAvatar(ctx, canvas.width, canvas.height);
+        });
+}
+
+function drawAvatar(ctx, w, h) {
+    ctx.clearRect(0, 0, w, h);
+
+    // Center coordinates for our preview mannequin
+    let cx = w / 2;
+    let cy = h / 2 + 10;
+
+    // 1. Base Body Skin Layer
+    ctx.fillStyle = "#ffcc99";
+    // Head
+    ctx.fillRect(cx - 25, cy - 50, 50, 50);
+    // Neck & Legs base
+    ctx.fillRect(cx - 8, cy, 16, 15);
+    ctx.fillRect(cx - 20, cy + 55, 12, 25);
+    ctx.fillRect(cx + 8, cy + 55, 12, 25);
+
+    // 2. Shirt Layer
+    if (activeGear.shirt === "Shalwar Kameez") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(cx - 35, cy, 70, 60); // Full traditional kameez body
+    } else if (activeGear.shirt === "Cricket Jersey") {
+        ctx.fillStyle = "#006633"; // Team Pakistan Green
+        ctx.fillRect(cx - 35, cy, 70, 55);
+        ctx.fillStyle = "#ffffff"; // Jersey stripes/star accent
+        ctx.fillRect(cx - 3, cy + 15, 6, 6);
+    } else if (activeGear.shirt === "Arcade Jacket") {
+        ctx.fillStyle = "#ff007f"; // Neon bomber jacket
+        ctx.fillRect(cx - 35, cy, 70, 55);
+        ctx.fillStyle = "#00f3ff"; // Neon zipper line
+        ctx.fillRect(cx - 2, cy, 4, 55);
+    } else {
+        // Default undergarment/vest if nothing equipped
+        ctx.fillStyle = "#332544";
+        ctx.fillRect(cx - 25, cy, 50, 45);
+    }
+
+    // 3. Eyes Baseline
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(cx - 14, cy - 36, 6, 6);
+    ctx.fillRect(cx + 8, cy - 36, 6, 6);
+
+    // 4. Accessory / Sunglasses Layer
+    if (activeGear.accessory === "Retro Sunglasses") {
+        ctx.fillStyle = "#00f3ff"; // Glowing neon lens
+        ctx.fillRect(cx - 19, cy - 39, 14, 10);
+        ctx.fillRect(cx + 5, cy - 39, 14, 10);
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); // Frame bridge connection
+        ctx.moveTo(cx - 5, cy - 34);
+        ctx.lineTo(cx + 5, cy - 34);
+        ctx.stroke();
+    }
+
+    // 5. Hat / Topi Layer
+    if (activeGear.hat === "Chacha Topi") {
+        ctx.fillStyle = "#553311"; // Karakuli/wool cap brown style
+        ctx.fillRect(cx - 20, cy - 60, 40, 14);
+    } else if (activeGear.hat === "Sindhi Cap") {
+        ctx.fillStyle = "#aa1133"; // Ajrak Red base
+        ctx.fillRect(cx - 22, cy - 60, 44, 14);
+        ctx.fillStyle = "#ffcc00"; // Mirror work embroidery yellow dots
+        ctx.fillRect(cx - 12, cy - 56, 5, 5);
+        ctx.fillRect(cx + 7, cy - 56, 5, 5);
+    } else if (activeGear.hat === "Golden Cap") {
+        ctx.fillStyle = "#ffd700"; // Premium gold cap
+        ctx.fillRect(cx - 22, cy - 62, 44, 16);
+    }
+}
+
+// Transaction Network Triggers
+function purchaseItem(itemId) {
+    fetch('/buy_item/' + itemId, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if(data.status === 'success') {
+            document.getElementById('shop-balance').innerText = data.new_balance;
+            location.reload();
+        } else {
+            alert(data.message);
+        }
+    });
+}
+
+function toggleEquip(itemId) {
+    fetch('/toggle_equip/' + itemId, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if(data.status === 'success') {
+            // Hot reload only the avatar mirror instead of refreshing the whole page!
+            loadAvatarPreview();
+            
+            // Fast visual updates for buttons without annoying hard refreshes
+            setTimeout(() => { location.reload(); }, 150);
+        }
+    });
+}
+
+// Boot up the canvas layout when the shop loads
+document.addEventListener("DOMContentLoaded", loadAvatarPreview);
+</script>
+{% endblock %}
